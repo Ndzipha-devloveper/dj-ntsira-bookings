@@ -1,0 +1,76 @@
+@property --booking-led-angle {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+
+.booking-form {
+  position: relative;
+  isolation: isolate;
+  border-color: transparent;
+  box-shadow: 0 20px 70px #0005, 0 0 26px rgba(150, 0, 255, .2);
+}
+
+.booking-copy h2 em {
+  background-image: linear-gradient(
+    110deg,
+    #f7d9ff 0%,
+    #c75aff 24%,
+    #7900ff 48%,
+    #f7d9ff 62%,
+    #7900ff 82%
+  );
+  background-size: 250% 100%;
+  animation: booking-energy-shimmer 4.5s ease-in-out infinite;
+}
+
+.booking-form::before {
+  position: absolute;
+  inset: -1px;
+  z-index: 2;
+  padding: 2px;
+  border-radius: inherit;
+  background: conic-gradient(
+    from var(--booking-led-angle, 0deg),
+    transparent 0deg 210deg,
+    rgba(145, 0, 255, .65) 235deg,
+    #7900ff 255deg,
+    #e85cff 270deg,
+    #fff 276deg,
+    #e33dff 284deg,
+    #5d00ff 305deg,
+    transparent 335deg 360deg
+  );
+  content: "";
+  pointer-events: none;
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  filter: drop-shadow(0 0 7px rgba(170, 38, 255, .95));
+  animation: booking-led-run 5s linear infinite;
+}
+
+@keyframes booking-led-run {
+  to {
+    --booking-led-angle: 360deg;
+  }
+}
+
+@keyframes booking-energy-shimmer {
+  0%,
+  100% {
+    background-position: 100% 50%;
+  }
+
+  50% {
+    background-position: 0 50%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .booking-form::before,
+  .booking-copy h2 em {
+    animation: none;
+  }
+}

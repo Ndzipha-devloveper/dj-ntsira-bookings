@@ -1,0 +1,155 @@
+.hero-smoke {
+  position: absolute;
+  z-index: 3;
+  top: 42%;
+  right: 5%;
+  width: 43%;
+  height: 47%;
+  background:
+    radial-gradient(ellipse 32% 26% at 45% 68%, rgba(128, 0, 255, .48), transparent 80%),
+    radial-gradient(ellipse 28% 22% at 66% 45%, rgba(194, 50, 255, .36), transparent 82%),
+    radial-gradient(ellipse 38% 30% at 38% 35%, rgba(91, 0, 194, .34), transparent 80%),
+    radial-gradient(ellipse 35% 22% at 75% 69%, rgba(167, 20, 255, .3), transparent 85%);
+  filter: blur(28px);
+  opacity: .7;
+  pointer-events: none;
+  animation: hero-smoke-drift 18s ease-in-out infinite alternate;
+}
+
+.hero-smoke::before {
+  position: absolute;
+  inset: 14% 18%;
+  background: radial-gradient(ellipse at center, rgba(186, 78, 255, .28), transparent 68%);
+  content: "";
+  filter: blur(24px);
+  animation: hero-smoke-pulse 11s ease-in-out infinite alternate;
+}
+
+@keyframes hero-smoke-drift {
+  0% {
+    transform: translate(-12px, 8px) scale(.96);
+  }
+
+  50% {
+    transform: translate(13px, -8px) scale(1.04);
+  }
+
+  100% {
+    transform: translate(-4px, -16px) scale(1.08);
+  }
+}
+
+@keyframes hero-smoke-pulse {
+  from {
+    transform: translate(-8px, 8px) scale(.9);
+    opacity: .55;
+  }
+
+  to {
+    transform: translate(12px, -10px) scale(1.12);
+    opacity: .95;
+  }
+}
+
+@media (max-width: 650px) {
+  .hero-smoke {
+    top: 38%;
+    right: -9%;
+    width: 62%;
+    height: 42%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-smoke,
+  .hero-smoke::before {
+    animation: none;
+  }
+}
+
+.visuals-section {
+  isolation: isolate;
+}
+
+.visuals-section::before {
+  position: absolute;
+  z-index: 0;
+  top: 12%;
+  bottom: 12%;
+  left: 37%;
+  width: 26%;
+  background:
+    radial-gradient(ellipse at 38% 36%, rgba(166, 60, 255, .34), transparent 60%),
+    radial-gradient(ellipse at 68% 68%, rgba(100, 31, 190, .3), transparent 66%);
+  content: "";
+  filter: blur(26px);
+  opacity: .7;
+  pointer-events: none;
+  animation: violet-mist-flow 14s ease-in-out infinite alternate;
+}
+
+.visual-copy,
+.visual-image {
+  position: relative;
+  z-index: 1;
+}
+
+.visual-image img {
+  -webkit-mask-image: radial-gradient(
+    ellipse 23% 82% at 50% 50%,
+    #000 45%,
+    rgba(0, 0, 0, .8) 70%,
+    transparent 100%
+  );
+  mask-image: radial-gradient(
+    ellipse 23% 82% at 50% 50%,
+    #000 45%,
+    rgba(0, 0, 0, .8) 70%,
+    transparent 100%
+  );
+  animation: portrait-float 8s ease-in-out infinite;
+}
+
+@keyframes portrait-float {
+  0%,
+  100% {
+    transform: translateY(0);
+    filter: saturate(.88) drop-shadow(0 0 8px rgba(131, 36, 255, .12));
+  }
+
+  50% {
+    transform: translateY(-7px);
+    filter: saturate(1.04) drop-shadow(0 0 18px rgba(131, 36, 255, .25));
+  }
+}
+
+@keyframes violet-mist-flow {
+  from {
+    transform: translate(-10px, 10px) scale(.94);
+  }
+
+  to {
+    transform: translate(12px, -12px) scale(1.08);
+  }
+}
+
+@media (max-width: 650px) {
+  .visuals-section::before {
+    top: 40%;
+    bottom: auto;
+    left: 10%;
+    width: 80%;
+    height: 130px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .visuals-section::before {
+    animation: none;
+  }
+
+  .visual-image img {
+    animation: none;
+    transform: none;
+  }
+}

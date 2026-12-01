@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>NSTIRA | Admin</title><link rel="stylesheet" href="css/styles.css"></head>
+<body class="admin-body">
+<header class="topbar admin-top"><a class="brand" href="index.html"><span class="brand-mark">DJ</span><b>NSTIRA</b></a><a class="btn btn-outline" href="index.html">VIEW WEBSITE ↗</a></header>
+<main class="admin-main">
+  <span class="section-kicker">PRIVATE AREA</span><h1>ARTIST <em>CONTROL ROOM.</em></h1>
+  <p class="admin-intro">Manage booking enquiries, events and music releases. The admin key is checked by the backend.</p>
+  <div class="admin-login"><label>Admin key<input id="admin-key" type="password" placeholder="Enter the key configured in backend"></label><button id="load-admin" class="btn btn-primary">CONNECT</button><p id="admin-feedback" role="status"></p></div>
+  <section class="admin-panel" id="admin-panel" hidden>
+    <div class="admin-tabs"><button class="active" data-tab="bookings">BOOKINGS</button><button data-tab="events">EVENTS</button><button data-tab="tracks">MUSIC</button></div>
+    <div id="admin-content"></div>
+  </section>
+</main>
+<script src="js/admin.js"></script></body></html>
